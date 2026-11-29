@@ -58,6 +58,11 @@ export class BrowserBookmarkSettingTab extends PluginSettingTab {
 					'Root-level folder that bookmarks saved from the companion browser extension land in, created automatically on first save. Leave blank to save to the root instead.',
 				control: { type: 'text', key: 'readLaterFolderName', placeholder: 'Read Later' },
 			},
+			{
+				type: 'group',
+				heading: 'Support',
+				items: [{ name: 'Buy me a coffee', desc: 'Browser Bookmark is free and built by one person. If it saves you time, a coffee helps keep it going.', render: renderCoffee }],
+			},
 		];
 	}
 
@@ -161,5 +166,20 @@ export class BrowserBookmarkSettingTab extends PluginSettingTab {
 						await this.plugin.store.updateSettings({ readLaterFolderName: value });
 					})
 			);
+
+		new Setting(containerEl).setName('Support').setHeading();
+		renderCoffee(new Setting(containerEl));
 	}
+}
+
+/** Support row: shared by display() and getSettingDefinitions(). */
+function renderCoffee(setting: Setting): void {
+	setting
+		.setName('Buy me a coffee')
+		.setDesc('Browser Bookmark is free and built by one person. If it saves you time, a coffee helps keep it going.')
+		.addButton((btn) =>
+			btn.setButtonText('Buy me a coffee').onClick(() => {
+				window.open('https://buymeacoffee.com/notenerd', '_blank');
+			})
+		);
 }

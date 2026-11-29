@@ -1,5 +1,7 @@
 # Browser Bookmark
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/notenerd)
+
 <p align="center">
   <a href="https://github.com/NoteNerdOfficial/browser-bookmark/commits/main"><img src="https://img.shields.io/github/last-commit/NoteNerdOfficial/browser-bookmark?style=flat-square" alt="last commit"></a>
   <a href="https://github.com/NoteNerdOfficial/browser-bookmark/releases/latest"><img src="https://img.shields.io/github/v/release/NoteNerdOfficial/browser-bookmark?style=flat-square&label=release" alt="release"></a>
@@ -79,3 +81,7 @@ npm run build  # production bundle
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Support
+
+Browser Bookmark is free and built by one person. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/notenerd). It helps keep the plugin maintained.

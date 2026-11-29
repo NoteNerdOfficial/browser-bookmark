@@ -1709,6 +1709,11 @@ var BrowserBookmarkSettingTab = class extends import_obsidian7.PluginSettingTab 
         name: "Read later folder",
         desc: "Root-level folder that bookmarks saved from the companion browser extension land in, created automatically on first save. Leave blank to save to the root instead.",
         control: { type: "text", key: "readLaterFolderName", placeholder: "Read Later" }
+      },
+      {
+        type: "group",
+        heading: "Support",
+        items: [{ name: "Buy me a coffee", desc: "Browser Bookmark is free and built by one person. If it saves you time, a coffee helps keep it going.", render: renderCoffee }]
       }
     ];
   }
@@ -1770,8 +1775,17 @@ var BrowserBookmarkSettingTab = class extends import_obsidian7.PluginSettingTab 
         await this.plugin.store.updateSettings({ readLaterFolderName: value });
       })
     );
+    new import_obsidian7.Setting(containerEl).setName("Support").setHeading();
+    renderCoffee(new import_obsidian7.Setting(containerEl));
   }
 };
+function renderCoffee(setting) {
+  setting.setName("Buy me a coffee").setDesc("Browser Bookmark is free and built by one person. If it saves you time, a coffee helps keep it going.").addButton(
+    (btn) => btn.setButtonText("Buy me a coffee").onClick(() => {
+      window.open("https://buymeacoffee.com/notenerd", "_blank");
+    })
+  );
+}
 
 // src/main.ts
 var BrowserBookmarkPlugin = class extends import_obsidian8.Plugin {
